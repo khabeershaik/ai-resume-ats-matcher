@@ -168,10 +168,4 @@ Accepts `multipart/form-data`:
 
 ---
 
-## Interview Talking Points
 
-1. **Guaranteed Structured Outputs**: Instead of brittle regex/JSON-fence parsing around free-form LLM text, `llm_analyzer.py` passes `response_schema=AnalysisResponse` with `response_mime_type="application/json"` directly to the `google-genai` SDK and validates via Pydantic.
-2. **Defensive File & Memory Handling**: `main.py` validates both file extension and MIME type upfront (`400`), reads at most `5 MB + 1 byte` to fail fast on oversized uploads (`413`) without exhausting memory, and runs blocking PDF/LLM work in FastAPI's threadpool (`run_in_threadpool`) so the asyncio event loop stays responsive.
-3. **Scanned PDF Detection**: `pdf_parser.py` normalizes extracted text across pages and enforces a minimum character threshold (`ValueError` -> `422`) so image-only scans produce a clear user-facing error instead of wasting LLM tokens.
-4. **Clean Route Precedence**: All `/api/*` endpoints are registered before mounting `StaticFiles(..., html=True)` at `/`, allowing a single `uvicorn` process to serve the SPA, static JS, and OpenAPI `/docs` cleanly.
-5. **Testability via Dependency/Boundary Isolation**: Keeping `extract_text_from_pdf` and `analyze_resume_with_gemini` pure and decoupled from FastAPI HTTP objects enables fast deterministic `pytest` tests without live network calls.
