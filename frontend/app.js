@@ -61,8 +61,7 @@ Required Qualifications:
     { badge: 'Step 3 / 3', text: 'Generating bullet rewrites...' },
   ];
 
-  // DOM Elements (preserving all existing IDs)
-  const themeToggle = document.getElementById('theme-toggle');
+  // DOM Elements
   const howItWorksBtn = document.getElementById('how-it-works-btn');
   const howItWorksModal = document.getElementById('how-it-works-modal');
   const closeModalBtn = document.getElementById('close-modal-btn');
@@ -123,6 +122,43 @@ Required Qualifications:
   const toastEl = document.getElementById('toast');
   const toastMessage = document.getElementById('toast-message');
 
+  // Developer Branding & About Hydration from Centralized Config
+  function applyDeveloperBranding() {
+    const dev = window.DEVELOPER_CONFIG;
+    if (!dev) return;
+
+    const aboutDescEl = document.getElementById('about-product-description');
+    const aboutAttrEl = document.getElementById('about-developer-attribution');
+    const footerAttrEl = document.getElementById('footer-attribution');
+    const githubLinkEl = document.getElementById('footer-github-link');
+    const linkedinLinkEl = document.getElementById('footer-linkedin-link');
+    const emailLinkEl = document.getElementById('footer-email-link');
+
+    if (aboutDescEl) aboutDescEl.textContent = dev.aboutProductDescription;
+    if (aboutAttrEl) aboutAttrEl.textContent = dev.aboutDeveloperAttribution;
+    if (footerAttrEl) footerAttrEl.textContent = dev.attribution;
+
+    if (githubLinkEl) {
+      githubLinkEl.href = dev.githubUrl;
+      githubLinkEl.setAttribute('aria-label', `${dev.name} on GitHub`);
+      githubLinkEl.title = `GitHub — ${dev.name}`;
+    }
+
+    if (linkedinLinkEl) {
+      linkedinLinkEl.href = dev.linkedinUrl;
+      linkedinLinkEl.setAttribute('aria-label', `${dev.name} on LinkedIn`);
+      linkedinLinkEl.title = `LinkedIn — ${dev.name}`;
+    }
+
+    if (emailLinkEl) {
+      emailLinkEl.href = `mailto:${dev.email}`;
+      emailLinkEl.setAttribute('aria-label', `Email ${dev.name}`);
+      emailLinkEl.title = `Email ${dev.email}`;
+    }
+  }
+
+  applyDeveloperBranding();
+
   let selectedFile = null;
   let lastAnalysis = null;
   let scoreAnimationFrame = null;
@@ -153,12 +189,6 @@ Required Qualifications:
       return false;
     }
   }
-
-  // Theme Toggle
-  themeToggle.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('ats-theme', isDark ? 'dark' : 'light');
-  });
 
   // How It Works Modal
   function openModal() {
@@ -270,7 +300,7 @@ Required Qualifications:
     dropZone.addEventListener(evt, (event) => {
       event.preventDefault();
       event.stopPropagation();
-      dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+      dropZone.classList.add('is-dragover');
     });
   });
 
@@ -278,7 +308,7 @@ Required Qualifications:
     dropZone.addEventListener(evt, (event) => {
       event.preventDefault();
       event.stopPropagation();
-      dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+      dropZone.classList.remove('is-dragover');
     });
   });
 
@@ -296,13 +326,7 @@ Required Qualifications:
 
   function clearActivePresetStyles() {
     presetButtons.forEach((btn) => {
-      btn.classList.remove(
-        'border-indigo-500',
-        'bg-indigo-50',
-        'dark:bg-indigo-950/70',
-        'text-indigo-700',
-        'dark:text-indigo-300'
-      );
+      btn.classList.remove('is-active');
     });
   }
 
@@ -321,13 +345,7 @@ Required Qualifications:
       updateCharCount();
       hideError();
       clearActivePresetStyles();
-      btn.classList.add(
-        'border-indigo-500',
-        'bg-indigo-50',
-        'dark:bg-indigo-950/70',
-        'text-indigo-700',
-        'dark:text-indigo-300'
-      );
+      btn.classList.add('is-active');
     });
   });
 
@@ -381,13 +399,7 @@ Required Qualifications:
     tabButtons.forEach((btn) => {
       const isSelected = btn.getAttribute('data-tab') === tabName;
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      if (isSelected) {
-        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-        btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
-      } else {
-        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-        btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
-      }
+      btn.classList.toggle('is-active', isSelected);
     });
 
     sectionSkills.classList.toggle('hidden', tabName !== 'all' && tabName !== 'skills');
@@ -405,20 +417,20 @@ Required Qualifications:
   function renderScoreBadge(targetScore) {
     const clampedScore = Math.max(0, Math.min(100, Number(targetScore) || 0));
 
-    scoreRing.classList.remove('stroke-emerald-500', 'stroke-amber-500', 'stroke-rose-500', 'stroke-indigo-600');
+    scoreRing.classList.remove('score-ring-high', 'score-ring-medium', 'score-ring-low');
     scoreTierBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2.5';
 
     if (clampedScore >= 75) {
-      scoreRing.classList.add('stroke-emerald-500');
-      scoreTierBadge.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-700', 'dark:text-emerald-300');
+      scoreRing.classList.add('score-ring-high');
+      scoreTierBadge.classList.add('tier-pill-high');
       scoreTierBadge.textContent = 'Strong Match';
     } else if (clampedScore >= 50) {
-      scoreRing.classList.add('stroke-amber-500');
-      scoreTierBadge.classList.add('bg-amber-50', 'dark:bg-amber-950/60', 'text-amber-700', 'dark:text-amber-300');
+      scoreRing.classList.add('score-ring-medium');
+      scoreTierBadge.classList.add('tier-pill-medium');
       scoreTierBadge.textContent = 'Moderate Match';
     } else {
-      scoreRing.classList.add('stroke-rose-500');
-      scoreTierBadge.classList.add('bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-700', 'dark:text-rose-300');
+      scoreRing.classList.add('score-ring-low');
+      scoreTierBadge.classList.add('tier-pill-low');
       scoreTierBadge.textContent = 'Needs Tailoring';
     }
 
@@ -457,16 +469,15 @@ Required Qualifications:
     container.innerHTML = '';
     if (!skills || skills.length === 0) {
       const empty = document.createElement('p');
-      empty.className = 'text-xs text-slate-400 dark:text-slate-500 italic';
-      empty.textContent = variant === 'matched' ? 'No directly matched skills detected.' : 'No critical missing keywords identified.';
+      empty.className = 'text-xs text-slate-500 italic';
+      empty.textContent =
+        variant === 'matched' ? 'No directly matched skills detected.' : 'No critical missing keywords identified.';
       container.appendChild(empty);
       return;
     }
 
     const chipClasses =
-      variant === 'matched'
-        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer'
-        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition cursor-pointer';
+      variant === 'matched' ? 'skill-chip skill-chip-matched' : 'skill-chip skill-chip-missing';
 
     skills.forEach((skill) => {
       const chip = document.createElement('button');
@@ -499,7 +510,7 @@ Required Qualifications:
 
     if (!rewrites || rewrites.length === 0) {
       const empty = document.createElement('p');
-      empty.className = 'text-sm text-slate-500 dark:text-slate-400 italic';
+      empty.className = 'text-sm text-slate-500 italic';
       empty.textContent = 'No bullet rewrites were returned for this resume.';
       bulletRewritesList.appendChild(empty);
       return;
@@ -507,28 +518,28 @@ Required Qualifications:
 
     rewrites.forEach((item, index) => {
       const card = document.createElement('div');
-      card.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3.5';
+      card.className = 'rewrite-card p-4 space-y-3.5';
 
       const header = document.createElement('div');
       header.className = 'flex items-center justify-between gap-2';
 
       const badge = document.createElement('span');
-      badge.className = 'font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60';
+      badge.className = 'font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200';
       badge.textContent = `Rewrite #${index + 1}`;
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
-      copyBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+      copyBtn.className = 'btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium';
       copyBtn.textContent = 'Copy Improved';
 
       copyBtn.addEventListener('click', async () => {
         const ok = await copyText(item.improved, `Copied rewrite #${index + 1} to clipboard`);
         if (ok) {
           copyBtn.textContent = 'Copied!';
-          copyBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'border-emerald-300', 'dark:border-emerald-700');
+          copyBtn.classList.add('text-emerald-700', 'border-emerald-300', 'bg-emerald-50');
           setTimeout(() => {
             copyBtn.textContent = 'Copy Improved';
-            copyBtn.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'border-emerald-300', 'dark:border-emerald-700');
+            copyBtn.classList.remove('text-emerald-700', 'border-emerald-300', 'bg-emerald-50');
           }, 1800);
         }
       });
@@ -536,28 +547,27 @@ Required Qualifications:
       header.appendChild(badge);
       header.appendChild(copyBtn);
 
-      // Before vs After grid
       const comparisonGrid = document.createElement('div');
       comparisonGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
 
       const beforeBox = document.createElement('div');
-      beforeBox.className = 'rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-3';
+      beforeBox.className = 'rewrite-before p-3';
       const beforeLabel = document.createElement('p');
-      beforeLabel.className = 'font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5';
+      beforeLabel.className = 'font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5';
       beforeLabel.textContent = 'Before';
       const beforeText = document.createElement('p');
-      beforeText.className = 'text-xs text-slate-500 dark:text-slate-400 leading-relaxed';
+      beforeText.className = 'text-xs text-slate-600 leading-relaxed';
       beforeText.textContent = item.original;
       beforeBox.appendChild(beforeLabel);
       beforeBox.appendChild(beforeText);
 
       const afterBox = document.createElement('div');
-      afterBox.className = 'rounded-lg border border-emerald-200/90 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-3';
+      afterBox.className = 'rewrite-after p-3';
       const afterLabel = document.createElement('p');
-      afterLabel.className = 'font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5';
+      afterLabel.className = 'font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 mb-1.5';
       afterLabel.textContent = 'After (ATS Optimized)';
       const afterText = document.createElement('p');
-      afterText.className = 'text-xs font-medium text-slate-900 dark:text-slate-100 leading-relaxed';
+      afterText.className = 'text-xs font-medium text-slate-900 leading-relaxed';
       afterText.textContent = item.improved;
       afterBox.appendChild(afterLabel);
       afterBox.appendChild(afterText);
@@ -565,11 +575,10 @@ Required Qualifications:
       comparisonGrid.appendChild(beforeBox);
       comparisonGrid.appendChild(afterBox);
 
-      // Reason Badge + Explanation
       const reasonRow = document.createElement('div');
-      reasonRow.className = 'flex items-start gap-2 pt-1 text-xs text-slate-600 dark:text-slate-300';
+      reasonRow.className = 'flex items-start gap-2 pt-1 text-xs text-slate-600';
       const reasonTag = document.createElement('span');
-      reasonTag.className = 'font-mono text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 mt-0.5';
+      reasonTag.className = 'rewrite-reason-tag font-mono text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded shrink-0 mt-0.5';
       reasonTag.textContent = 'Reason';
       const reasonText = document.createElement('span');
       reasonText.className = 'leading-relaxed';
@@ -584,23 +593,23 @@ Required Qualifications:
     });
   }
 
-  // ATS Tips Checklist
+  // Optimization Recommendations Checklist
   function renderAtsTips(tips) {
     atsTipsList.innerHTML = '';
     if (!tips || tips.length === 0) {
       const empty = document.createElement('li');
-      empty.className = 'text-sm text-slate-500 dark:text-slate-400 italic';
-      empty.textContent = 'No additional ATS tips generated.';
+      empty.className = 'text-sm text-slate-500 italic';
+      empty.textContent = 'No additional ATS recommendations generated.';
       atsTipsList.appendChild(empty);
       return;
     }
 
     tips.forEach((tip, index) => {
       const li = document.createElement('li');
-      li.className = 'flex items-start gap-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-3 text-sm text-slate-700 dark:text-slate-300';
+      li.className = 'tip-item flex items-start gap-3 p-3 text-sm text-slate-700';
 
       const num = document.createElement('span');
-      num.className = 'font-mono h-5 w-5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800/60 text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5';
+      num.className = 'tip-index font-mono h-5 w-5 rounded-md text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5';
       num.textContent = `${index + 1}`;
 
       const text = document.createElement('span');
@@ -613,7 +622,7 @@ Required Qualifications:
     });
   }
 
-  // Render full analysis response
+  // Render Full Analysis Payload
   function renderAnalysisResults(data) {
     lastAnalysis = data;
     resultsEmpty.classList.add('hidden');
@@ -681,13 +690,13 @@ Required Qualifications:
       lines.push('_No bullet rewrites generated._', '');
     }
 
-    lines.push('## ATS Optimization Tips', '');
+    lines.push('## ATS Optimization Recommendations', '');
     if (data.ats_tips && data.ats_tips.length) {
       data.ats_tips.forEach((tip, idx) => {
         lines.push(`${idx + 1}. ${tip}`);
       });
     } else {
-      lines.push('_No tips generated._');
+      lines.push('_No recommendations generated._');
     }
 
     lines.push('');

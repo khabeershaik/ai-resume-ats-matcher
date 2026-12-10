@@ -1,0 +1,429 @@
+/* ==========================================================================
+   AI Resume & Job Description ATS Matcher — Light-Mode SaaS Stylesheet
+   Palette: Crisp White surfaces, Light Grey sections, Dark Charcoal text,
+            Professional Blue (#1D4ED8 / #2563EB) & Emerald Green (#059669)
+   ========================================================================== */
+
+:root {
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --text-primary: #111827;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent-blue: #1d4ed8;
+  --accent-blue-hover: #1e40af;
+  --accent-blue-soft: #eff6ff;
+  --accent-blue-border: #bfdbfe;
+  --accent-green: #059669;
+  --accent-green-soft: #ecfdf5;
+  --accent-green-border: #a7f3d0;
+  --accent-amber: #d97706;
+  --accent-amber-soft: #fffbeb;
+  --accent-amber-border: #fde68a;
+  --accent-rose: #dc2626;
+  --accent-rose-soft: #fef2f2;
+  --accent-rose-border: #fecaca;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -6px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 4px 14px -2px rgba(29, 78, 216, 0.18);
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation
+   -------------------------------------------------------------------------- */
+.saas-header {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+}
+
+.brand-pill {
+  background-color: var(--accent-green-soft);
+  color: #065f46;
+  border: 1px solid var(--accent-green-border);
+}
+
+.nav-action-btn {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-action-btn:hover {
+  background-color: var(--bg-muted);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Landing Overview Strip
+   -------------------------------------------------------------------------- */
+.saas-hero {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-badge {
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue-border);
+}
+
+.hero-feature-pill {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Section Containers
+   -------------------------------------------------------------------------- */
+.saas-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.saas-section-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Resume Upload Dropzone
+   -------------------------------------------------------------------------- */
+.upload-dropzone {
+  background-color: var(--bg-subtle);
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-visible {
+  border-color: var(--accent-blue);
+  background-color: var(--accent-blue-soft);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.upload-dropzone.is-dragover {
+  border-color: var(--accent-green);
+  background-color: var(--accent-green-soft);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+}
+
+.upload-icon-wrap {
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue-border);
+}
+
+.upload-file-pill {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.upload-file-badge {
+  background-color: var(--accent-green-soft);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green-border);
+}
+
+/* --------------------------------------------------------------------------
+   Job Description Editor, Preset Pills & Buttons
+   -------------------------------------------------------------------------- */
+.jd-preset-btn {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.15s ease;
+}
+
+.jd-preset-btn:hover {
+  background-color: var(--accent-blue-soft);
+  border-color: var(--accent-blue-border);
+  color: var(--accent-blue);
+}
+
+.jd-preset-btn.is-active {
+  background-color: var(--accent-blue-soft);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.jd-textarea {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jd-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.jd-textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-elevated);
+  transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-blue-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  background-color: #93c5fd;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-muted);
+  border-color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   Results Dashboard, Score Ring & Tabs
+   -------------------------------------------------------------------------- */
+.score-ring-track {
+  stroke: #e2e8f0;
+}
+
+.score-ring-circle {
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.score-ring-high {
+  stroke: var(--accent-green);
+}
+
+.score-ring-medium {
+  stroke: var(--accent-amber);
+}
+
+.score-ring-low {
+  stroke: var(--accent-rose);
+}
+
+.tier-pill-high {
+  background-color: var(--accent-green-soft);
+  color: #065f46;
+  border: 1px solid var(--accent-green-border);
+}
+
+.tier-pill-medium {
+  background-color: var(--accent-amber-soft);
+  color: #92400e;
+  border: 1px solid var(--accent-amber-border);
+}
+
+.tier-pill-low {
+  background-color: var(--accent-rose-soft);
+  color: #991b1b;
+  border: 1px solid var(--accent-rose-border);
+}
+
+.tab-bar {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.result-tab-btn {
+  color: var(--text-muted);
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.result-tab-btn:hover:not(.is-active) {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.result-tab-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent-blue);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.tab-count-badge {
+  background-color: #e2e8f0;
+  color: var(--text-secondary);
+}
+
+.result-tab-btn.is-active .tab-count-badge {
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+/* --------------------------------------------------------------------------
+   Skills Chips, Bullet Rewrites & ATS Tips
+   -------------------------------------------------------------------------- */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-1px);
+}
+
+.skill-chip-matched {
+  background-color: var(--accent-green-soft);
+  color: #065f46;
+  border: 1px solid var(--accent-green-border);
+}
+
+.skill-chip-matched:hover {
+  background-color: #d1fae5;
+}
+
+.skill-chip-missing {
+  background-color: var(--accent-rose-soft);
+  color: #991b1b;
+  border: 1px solid var(--accent-rose-border);
+}
+
+.skill-chip-missing:hover {
+  background-color: #fee2e2;
+}
+
+.rewrite-card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.rewrite-before {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.rewrite-after {
+  background-color: var(--accent-green-soft);
+  border: 1px solid var(--accent-green-border);
+  border-radius: 10px;
+}
+
+.rewrite-reason-tag {
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue-border);
+}
+
+.tip-item {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.tip-index {
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  border: 1px solid var(--accent-blue-border);
+}
+
+/* --------------------------------------------------------------------------
+   Loading Shimmer
+   -------------------------------------------------------------------------- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-bar {
+  background: linear-gradient(90deg, #eef2f6 25%, #e2e8f0 50%, #eef2f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* --------------------------------------------------------------------------
+   About Section & Minimalist Footer
+   -------------------------------------------------------------------------- */
+.saas-about {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.saas-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-icon-link {
+  color: var(--text-muted);
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.footer-icon-link:hover {
+  color: var(--accent-blue);
+  background-color: var(--accent-blue-soft);
+  transform: translateY(-1px);
+}
