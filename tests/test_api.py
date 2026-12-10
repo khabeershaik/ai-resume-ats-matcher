@@ -203,7 +203,7 @@ def test_llm_analyzer_invokes_google_genai_with_schema(
 
     monkeypatch.setattr("app.llm_analyzer.genai.Client", mock_client_cls)
 
-    settings = Settings(gemini_api_key="test-key", gemini_model="gemini-2.5-flash")
+    settings = Settings(gemini_api_key="test-key", gemini_model="gemini-3.5-flash-lite")
     result = analyze_resume_with_gemini(
         resume_text="Experienced Python FastAPI developer.",
         job_description="Need Python FastAPI developer.",
@@ -213,14 +213,14 @@ def test_llm_analyzer_invokes_google_genai_with_schema(
     assert result == expected
     mock_client_cls.assert_called_once_with(api_key="test-key")
     call_kwargs = mock_generate.call_args.kwargs
-    assert call_kwargs["model"] == "gemini-2.5-flash"
+    assert call_kwargs["model"] == "gemini-3.5-flash-lite"
     assert call_kwargs["config"].response_mime_type == "application/json"
     assert call_kwargs["config"].response_schema is AnalysisResponse
 
 
 def test_llm_analyzer_raises_without_api_key() -> None:
     """Raise ConfigurationError when GEMINI_API_KEY is missing."""
-    settings = Settings(gemini_api_key="", gemini_model="gemini-2.5-flash")
+    settings = Settings(gemini_api_key="", gemini_model="gemini-3.5-flash-lite")
     with pytest.raises(ConfigurationError):
         analyze_resume_with_gemini(
             resume_text="Some resume text",

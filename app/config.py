@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 MAX_UPLOAD_SIZE_BYTES: int = 5 * 1024 * 1024  # 5 MB
-DEFAULT_GEMINI_MODEL: str = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL: str = "gemini-3.5-flash-lite"
 
 
 @dataclass(frozen=True)

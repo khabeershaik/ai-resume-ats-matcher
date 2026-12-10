@@ -101,7 +101,7 @@ cp .env.example .env
 
 ```env
 GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 4. Run the application
@@ -130,7 +130,7 @@ Returns service status and the configured Gemini model.
 ```json
 {
   "status": "ok",
-  "model": "gemini-2.5-flash"
+  "model": "gemini-3.5-flash-lite"
 }
 ```
 
