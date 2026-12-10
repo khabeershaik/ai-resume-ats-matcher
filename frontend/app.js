@@ -123,6 +123,43 @@ Required Qualifications:
   const toastEl = document.getElementById('toast');
   const toastMessage = document.getElementById('toast-message');
 
+  // Developer Branding & About Hydration from Centralized Config
+  function applyDeveloperBranding() {
+    const dev = window.DEVELOPER_CONFIG;
+    if (!dev) return;
+
+    const aboutDescEl = document.getElementById('about-product-description');
+    const aboutAttrEl = document.getElementById('about-developer-attribution');
+    const footerAttrEl = document.getElementById('footer-attribution');
+    const githubLinkEl = document.getElementById('footer-github-link');
+    const linkedinLinkEl = document.getElementById('footer-linkedin-link');
+    const emailLinkEl = document.getElementById('footer-email-link');
+
+    if (aboutDescEl) aboutDescEl.textContent = dev.aboutProductDescription;
+    if (aboutAttrEl) aboutAttrEl.textContent = dev.aboutDeveloperAttribution;
+    if (footerAttrEl) footerAttrEl.textContent = dev.attribution;
+
+    if (githubLinkEl) {
+      githubLinkEl.href = dev.githubUrl;
+      githubLinkEl.setAttribute('aria-label', `${dev.name} on GitHub`);
+      githubLinkEl.title = `GitHub — ${dev.name}`;
+    }
+
+    if (linkedinLinkEl) {
+      linkedinLinkEl.href = dev.linkedinUrl;
+      linkedinLinkEl.setAttribute('aria-label', `${dev.name} on LinkedIn`);
+      linkedinLinkEl.title = `LinkedIn — ${dev.name}`;
+    }
+
+    if (emailLinkEl) {
+      emailLinkEl.href = `mailto:${dev.email}`;
+      emailLinkEl.setAttribute('aria-label', `Email ${dev.name}`);
+      emailLinkEl.title = `Email ${dev.email}`;
+    }
+  }
+
+  applyDeveloperBranding();
+
   let selectedFile = null;
   let lastAnalysis = null;
   let scoreAnimationFrame = null;
